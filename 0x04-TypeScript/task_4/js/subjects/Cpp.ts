@@ -1,14 +1,22 @@
-// Cpp.ts
-import { Subject } from "./Subject";
+/// <reference path="Subject.ts" />
+/// <reference path="Teacher.ts" />
 
-export class Cpp extends Subject {
-  getRequirements(): string {
-    return "Here is the list of requirements for Cpp";
+namespace Subjects {
+	export interface Teacher {
+	  experienceTeachingC?: number;
+	}
+  
+	export class Cpp extends Subject {
+	  getRequirements(): string {
+		return 'Here is the list of requirements for Cpp';
+	  }
+  
+	  getAvailableTeacher(): string {
+		if (!this.teacher.experienceTeachingC) {
+		  return 'No available teacher';
+		}
+		return `Available Teacher: ${this.teacher.firstName}`;
+	  }
+	}
   }
-
-  getAvailableTeacher(): string {
-    return this.teacher?.experienceTeachingC
-      ? `Available Teacher: ${this.teacher.firstName}`
-      : "No available teacher";
-  }
-}
+  

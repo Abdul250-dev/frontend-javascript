@@ -1,10 +1,12 @@
-// Subject.ts
-import { Teacher } from "./Teacher";
+/// <reference path="Teacher.ts" />
 
-export class Subject {
-  teacher: Teacher | undefined;
-
-  setTeacher(teacher: Teacher): void {
-    this.teacher = teacher;
+namespace Subjects {
+	export class Subject {
+	  teacher: Teacher;
+  
+	  setTeacher(teacher: Teacher): void {
+		this.teacher = teacher;
+	  }
+	}
   }
-}
+  
